@@ -1,0 +1,62 @@
+@font-face{font-family:OswaldLocal;src:url("fonts/Oswald_500.ttf") format("truetype");font-style:normal;font-weight:500;font-display:block}
+@font-face{font-family:DINLocal;src:url("fonts/DINProCondensed_Medium.ttf") format("truetype");font-style:normal;font-weight:500;font-display:block}
+*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:60px;background:transparent;overflow:hidden}
+.click-area{position:relative;width:100%;height:60px;cursor:pointer;overflow:hidden;background:linear-gradient(90deg,#fafcff 0%,#fafcff 50%,#d7e5f5 50%,#d7e5f5 100%)}
+.banner{position:relative;margin:0 auto;width:320px;height:60px;overflow:hidden;isolation:isolate;background:#b5c8e3}
+.frame{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;animation:12s linear infinite both}
+.frame1{animation-name:frameOne}.frame2{animation-name:frameTwo}.frame3{animation-name:frameThree}
+.frame>img,.frame>.text,.geo-group>img,.geo-group>.text{position:absolute;display:block}
+.frame>img{object-fit:fill;pointer-events:none}.text{margin:0;padding:0;overflow:visible;transform-origin:center left}
+/* FRAME 1 0..4s; FRAME 2 4..8s; LEGAL 8..12s. Continuous opacity transitions without flicker. */
+@keyframes frameOne{0%,29%{opacity:1}33.333%,100%{opacity:0}}
+@keyframes frameTwo{0%,29%{opacity:0}33.333%,62%{opacity:1}66.666%,100%{opacity:0}}
+@keyframes frameThree{0%,66.666%{opacity:0}71.666%,95%{opacity:1}100%{opacity:0}}
+/* Desktop #39's center-out blue bar animation, repeated at each frame start. The bar only fades out, does not collapse. */
+.divider-growth{transform-origin:center center;animation:12s linear infinite both;will-change:transform,opacity}
+.frame1 .divider-growth{animation-name:barOne}.frame2 .divider-growth{animation-name:barTwo}.frame3 .divider-growth{animation-name:barThree}
+@keyframes barOne{0%{opacity:1;transform:scaleY(0)}5%,29%{opacity:1;transform:scaleY(1)}33.333%,100%{opacity:0;transform:scaleY(1)}}
+@keyframes barTwo{0%,33.333%{opacity:0;transform:scaleY(0)}38.333%,62%{opacity:1;transform:scaleY(1)}66.666%,100%{opacity:0;transform:scaleY(1)}}
+@keyframes barThree{0%,66.666%{opacity:0;transform:scaleY(0)}66.667%{opacity:1;transform:scaleY(0)}71.666%,100%{opacity:1;transform:scaleY(1)}}
+/* Same entrance character as #39: right to left, gentle scale 0.97 -> 1 and subtle stagger, common 12s timeline. */
+.frame1 .layer-headline1{animation:copyOneA 12s cubic-bezier(.22,.75,.25,1) infinite both}
+.frame1 .layer-headline2{animation:copyOneB 12s cubic-bezier(.22,.75,.25,1) infinite both}
+.frame1 .layer-headline3{animation:copyOneC 12s cubic-bezier(.22,.75,.25,1) infinite both}
+.geo-group{position:absolute;inset:0;z-index:7;transform-origin:98px 20px;animation:copyTwoA 12s cubic-bezier(.22,.75,.25,1) infinite both}
+.frame2 .layer-website{animation:copyTwoB 12s cubic-bezier(.22,.75,.25,1) infinite both}
+@keyframes copyOneA{0%{opacity:0;transform:translateX(14px) scale(.97)}5%,29%{opacity:1;transform:translateX(0) scale(1)}33.333%{opacity:1;transform:translateX(0) scale(1)}100%{opacity:0;transform:translateX(0) scale(1)}}
+@keyframes copyOneB{0%,1.5%{opacity:0;transform:translateX(14px) scale(.97)}7.5%,29%{opacity:1;transform:translateX(0) scale(1)}33.333%{opacity:1;transform:translateX(0) scale(1)}100%{opacity:0;transform:translateX(0) scale(1)}}
+@keyframes copyOneC{0%,3%{opacity:0;transform:translateX(14px) scale(.97)}10%,29%{opacity:1;transform:translateX(0) scale(1)}33.333%{opacity:1;transform:translateX(0) scale(1)}100%{opacity:0;transform:translateX(0) scale(1)}}
+@keyframes copyTwoA{0%,33.333%{opacity:0;transform:translateX(14px) scale(.97)}38.333%,62%{opacity:1;transform:translateX(0) scale(1)}66.666%,100%{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes copyTwoB{0%,34.833%{opacity:0;transform:translateX(14px) scale(.97)}40.833%,62%{opacity:1;transform:translateX(0) scale(1)}66.666%,100%{opacity:1;transform:translateX(0) scale(1)}}
+.frame3 .legal{opacity:1;transform:none}
+.banner:not(.fonts-ready) .frame,.banner:not(.fonts-ready) .frame *{animation-play-state:paused!important}
+.banner:not(.fonts-ready) .text{visibility:hidden}
+.banner.fonts-ready .frame,.banner.fonts-ready .frame *{animation-play-state:running}
+@media(prefers-reduced-motion:reduce){.frame .animated-copy,.frame .geo-group,.frame .divider-growth{animation:none!important;transform:none!important;opacity:1!important}.frame .divider-growth{transform:scaleY(1)!important}}
+
+/* QUICK v2: shared background and logo never participate in frame opacity transitions. */
+.banner>.shared-asset{position:absolute;display:block;object-fit:fill;pointer-events:none}
+.banner>.shared-logo{z-index:20!important}
+
+/* QUICK v3: building is continuously visible on both advertising frames, fades only into legal. */
+.banner>.shared-house{position:absolute;display:block;object-fit:fill;pointer-events:none;z-index:2;animation:houseAd 12s linear infinite both}
+.banner>.frame{z-index:3}
+@keyframes houseAd{0%,100%{opacity:0}4%,62%{opacity:1}66.666%,95%{opacity:0}}
+.banner:not(.fonts-ready)>.shared-house{animation-play-state:paused!important}
+.banner.fonts-ready>.shared-house{animation-play-state:running}
+@media(prefers-reduced-motion:reduce){.banner>.shared-house{animation:houseAd 12s linear infinite both!important}}
+
+/* Only the last word on line two gets a subtle 60%-opacity sky-blue glow.
+   No movement, geometry changes, frame animation, or font overrides. */
+.frame1 .layer-headline2 .soft-highlight{
+  display:inline;position:relative;isolation:isolate;
+  background:transparent;
+}
+.frame1 .layer-headline2 .soft-highlight::before{
+  content:"";position:absolute;
+  inset:-2px -4px;
+  z-index:-1;pointer-events:none;
+  background:rgba(215,229,245,.60);
+  border-radius:50%;
+  filter:blur(5px);
+}
