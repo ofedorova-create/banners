@@ -1,0 +1,51 @@
+@font-face{font-family:OswaldLocal;src:url("fonts/Oswald_500.ttf") format("truetype");font-weight:500;font-display:block}
+@font-face{font-family:OpenSansLocal;src:url("fonts/OpenSans_Regular.ttf") format("truetype");font-weight:400;font-display:block}
+*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:200px;background:transparent;overflow:hidden}
+.click-area{position:relative;width:100%;height:200px;cursor:pointer;overflow:hidden;background:transparent}
+.click-area::before,.click-area::after{content:"";position:absolute;top:0;height:200px;width:max(0px,calc((100% - 1200px)/2));pointer-events:none;z-index:0;background-repeat:repeat-x;background-size:1px 200px}
+.click-area::before{left:0;background-image:url("images/edge_left.png")}
+.click-area::after{right:0;background-image:url("images/edge_right.png")}
+.banner{position:relative;z-index:1;margin:0 auto;width:1200px;height:200px;overflow:hidden;isolation:isolate;background:#b5c8e3}
+.banner>img,.frame>.text,.frame>img,.geo-group>img,.geo-group>.text{position:absolute;display:block}
+.banner>img{pointer-events:none;object-fit:fill}
+#building{object-fit:contain}
+.frame{position:absolute;inset:0;z-index:20;opacity:0;pointer-events:none;animation:10s linear infinite both}
+.text{padding:0;margin:0;overflow:visible;white-space:pre;transform-origin:center left}
+#legal_full{white-space:pre}
+/* One shared 10-second timeline: no element animation-delay, no phase drift at loop boundary. */
+#f1{animation-name:frame1}#f2{animation-name:frame2}
+@keyframes frame1{0%,44%{opacity:1}50%,96%{opacity:0}100%{opacity:1}}
+@keyframes frame2{0%,44%{opacity:0}50%,94%{opacity:1}100%{opacity:0}}
+/* Two center-out expansions. Segment reset occurs only while invisible. */
+#divider{transform-origin:center center;animation:dividerGrowFade 10s linear infinite both;will-change:transform,opacity}
+@keyframes dividerGrowFade{
+0%{opacity:1;transform:scaleY(0)}
+6%,44%{opacity:1;transform:scaleY(1)}
+49.98%{opacity:0;transform:scaleY(1)}
+49.99%{opacity:0;transform:scaleY(0)}
+50%{opacity:1;transform:scaleY(0)}
+56%,94%{opacity:1;transform:scaleY(1)}
+99.98%{opacity:0;transform:scaleY(1)}
+99.99%{opacity:0;transform:scaleY(0)}
+100%{opacity:1;transform:scaleY(0)}
+}
+/* Each text gets its own absolute keyframes; the frame exit remains invisible through loop reset. */
+#headline1{animation:headOne 10s cubic-bezier(.22,.75,.25,1) infinite both}
+#headline2{animation:headTwo 10s cubic-bezier(.22,.75,.25,1) infinite both}
+#headline3{animation:headThree 10s cubic-bezier(.22,.75,.25,1) infinite both}
+@keyframes headOne{0%{opacity:0;transform:translateX(26px) scale(.97)}6%,44%{opacity:1;transform:translateX(0) scale(1)}49%,100%{opacity:0;transform:translateX(0) scale(1)}}
+@keyframes headTwo{0%,2%{opacity:0;transform:translateX(28px) scale(.97)}9%,44%{opacity:1;transform:translateX(0) scale(1)}49%,100%{opacity:0;transform:translateX(0) scale(1)}}
+@keyframes headThree{0%,4%{opacity:0;transform:translateX(30px) scale(.97)}12%,44%{opacity:1;transform:translateX(0) scale(1)}49%,100%{opacity:0;transform:translateX(0) scale(1)}}
+/* Pin + city are one shared moving group, with the original pixels and positions untouched. */
+.geo-group{position:absolute;inset:0;z-index:11;transform-origin:272px 57px;animation:geoTogether 10s cubic-bezier(.22,.75,.25,1) infinite both;will-change:transform,opacity}
+#city,#city_pin{animation:none!important}
+#website{animation:siteTwo 10s cubic-bezier(.22,.75,.25,1) infinite both;will-change:transform,opacity}
+#legal_full{animation:legalAlphaOnly 10s linear infinite both}
+/* Frame 2 intro now mirrors frame 1: same easing, same right-to-left soft scale-in, with a short stagger. */
+@keyframes geoTogether{0%,50%{opacity:0;transform:translateX(26px) scale(.97)}56%,100%{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes siteTwo{0%,52%{opacity:0;transform:translateX(28px) scale(.97)}59%,100%{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes legalAlphaOnly{0%,57%{opacity:0}65%,100%{opacity:1}}
+.banner:not(.fonts-ready) .frame,.banner:not(.fonts-ready) .frame *,.banner:not(.fonts-ready) #divider{animation-play-state:paused!important}
+.banner:not(.fonts-ready) .text{visibility:hidden}
+.banner.fonts-ready .frame,.banner.fonts-ready .frame *,.banner.fonts-ready #divider{animation-play-state:running}
+@media(prefers-reduced-motion:reduce){.frame *,#divider{animation:none!important}#divider{transform:none!important}#headline1,#headline2,#headline3,.geo-group,#website,#legal_full{opacity:1!important;transform:none!important}}
