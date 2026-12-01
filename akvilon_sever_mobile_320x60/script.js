@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{const area=document.querySelector(".click-area"),banner=document.querySelector(".banner");area.addEventListener("click",e=>{if(e.button===0&&typeof window.callClick==="function")window.callClick()});});
