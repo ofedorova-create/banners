@@ -49,3 +49,5 @@
 .banner:not(.fonts-ready) .text{visibility:hidden}
 .banner.fonts-ready .frame,.banner.fonts-ready .frame *,.banner.fonts-ready #divider{animation-play-state:running}
 @media(prefers-reduced-motion:reduce){.frame *,#divider{animation:none!important}#divider{transform:none!important}#headline1,#headline2,#headline3,.geo-group,#website,#legal_full{opacity:1!important;transform:none!important}}
+
+.click-area>.banner-border{position:absolute;inset:0;z-index:100;pointer-events:none;border-top:1px solid #E5E5E5;border-bottom:1px solid #E5E5E5;}
