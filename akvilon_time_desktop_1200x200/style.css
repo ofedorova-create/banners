@@ -1,0 +1,38 @@
+@font-face{font-family:Geometria;src:url("fonts/geometria-bold.ttf") format("truetype");font-weight:700;font-display:block}
+@font-face{font-family:RobotoCondensedLight;src:url("fonts/roboto-condensed-light.ttf") format("truetype");font-weight:300;font-display:block}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:transparent}body{overflow:hidden}
+.click-area{position:relative;width:100%;height:200px;background:#fff;cursor:pointer;overflow:hidden}
+.banner{position:relative;width:1200px;height:200px;margin:0 auto;overflow:hidden;background:#fff;isolation:isolate}
+.layer{position:absolute;pointer-events:none}.photo-layer{z-index:1;overflow:hidden}.photo-layer img{display:block;width:100%;height:auto;object-fit:initial}
+.logo-layer{z-index:20}.logo-layer img{display:block;width:100%;height:100%;object-fit:contain}
+.frame{position:absolute;inset:0;pointer-events:none;opacity:0;animation-duration:21.2832s;animation-iteration-count:infinite;animation-timing-function:linear;animation-fill-mode:both}
+.rise{animation-duration:21.2832s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:cubic-bezier(.34,1.56,.64,1)}
+.banner:not(.ready) .frame,.banner:not(.ready) .rise{animation-play-state:paused!important}.banner:not(.ready) .frame{visibility:hidden}
+.click-area::after{content:"";position:absolute;inset:0;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;box-sizing:border-box;pointer-events:none;z-index:100}
+.f1{animation-name:f1;z-index:30}@keyframes f1{0%,0%{opacity:0}0.8457375%,21.3783642%{opacity:1}23.4927079%,100%{opacity:0}}
+.f2{animation-name:f2;z-index:10}@keyframes f2{0%,23.4927079%{opacity:0}24.3384453%,44.8710720%{opacity:1}46.9854157%,100%{opacity:0}}
+.f3{animation-name:f3;z-index:10}@keyframes f3{0%,46.9854157%{opacity:0}47.8311532%,68.3637799%{opacity:1}70.4781236%,100%{opacity:0}}
+.f4{animation-name:f4;z-index:10}@keyframes f4{0%,70.4781236%{opacity:0}71.3238611%,97.8856563%{opacity:1}100%{opacity:0}}
+#headline_1_1{animation-name:headline_1_1Rise}
+@keyframes headline_1_1Rise{0%,0.3758833%{opacity:0;transform:translateY(14px)}3.1950082%,23.4927079%,100%{opacity:1;transform:translateY(0)}}
+#headline_1_2{animation-name:headline_1_2Rise}
+@keyframes headline_1_2Rise{0%,0.9397083%{opacity:0;transform:translateY(14px)}3.7588332%,23.4927079%,100%{opacity:1;transform:translateY(0)}}
+#headline_1_3{animation-name:headline_1_3Rise}
+@keyframes headline_1_3Rise{0%,1.5035333%{opacity:0;transform:translateY(14px)}4.3226582%,23.4927079%,100%{opacity:1;transform:translateY(0)}}
+@keyframes headline_2_1Rise{0%,23.8685912%{opacity:0;transform:translateY(14px)}26.6877161%,46.9854157%,100%{opacity:1;transform:translateY(0)}}
+@keyframes headline_2_2Rise{0%,24.4324162%{opacity:0;transform:translateY(14px)}27.2515411%,46.9854157%,100%{opacity:1;transform:translateY(0)}}
+@keyframes headline_2_3Rise{0%,24.9962412%{opacity:0;transform:translateY(14px)}27.8153661%,46.9854157%,100%{opacity:1;transform:translateY(0)}}
+#headline_3_1{animation-name:headline_3_1Rise}
+@keyframes headline_3_1Rise{0%,47.3612991%{opacity:0;transform:translateY(14px)}50.1804240%,70.4781236%,100%{opacity:1;transform:translateY(0)}}
+#headline_3_2{animation-name:headline_3_2Rise}
+@keyframes headline_3_2Rise{0%,47.9251240%{opacity:0;transform:translateY(14px)}50.7442489%,70.4781236%,100%{opacity:1;transform:translateY(0)}}
+#headline_3_3{animation-name:headline_3_3Rise}
+@keyframes headline_3_3Rise{0%,48.4889490%{opacity:0;transform:translateY(14px)}51.3080739%,70.4781236%,100%{opacity:1;transform:translateY(0)}}
+#phone{animation-name:phoneRise}
+@keyframes phoneRise{0%,70.8540069%{opacity:0;transform:translateY(14px)}73.6731318%,100.0000000%,100%{opacity:1;transform:translateY(0)}}
+#site{animation-name:siteRise}
+@keyframes siteRise{0%,71.4178319%{opacity:0;transform:translateY(14px)}74.2369568%,100.0000000%,100%{opacity:1;transform:translateY(0)}}
+#legal{animation-name:legalRise}
+@keyframes legalRise{0%,71.9816569%{opacity:0}74.8007818%,100%{opacity:1}}
+#headline_3_band{animation-name:headline_3_1Rise}
+@media(prefers-reduced-motion:reduce){.rise{animation-timing-function:linear}.frame{animation-timing-function:linear}}
