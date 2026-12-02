@@ -39,24 +39,12 @@
 .banner>.shared-logo{z-index:20!important}
 
 /* QUICK v3: building is continuously visible on both advertising frames, fades only into legal. */
-.banner>.shared-house{position:absolute;display:block;object-fit:fill;pointer-events:none;z-index:2;animation:houseAd 12s linear infinite both}
+.banner>.shared-house{position:absolute;display:block;object-fit:fill;pointer-events:none;z-index:2;animation:houseAd 12s linear infinite both;-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 20px),transparent 100%);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .banner>.frame{z-index:3}
 @keyframes houseAd{0%,100%{opacity:0}4%,62%{opacity:1}66.666%,95%{opacity:0}}
 .banner:not(.fonts-ready)>.shared-house{animation-play-state:paused!important}
 .banner.fonts-ready>.shared-house{animation-play-state:running}
 @media(prefers-reduced-motion:reduce){.banner>.shared-house{animation:houseAd 12s linear infinite both!important}}
 
-/* Only the last word on line two gets a subtle 60%-opacity sky-blue glow.
-   No movement, geometry changes, frame animation, or font overrides. */
-.frame1 .layer-headline2 .soft-highlight{
-  display:inline;position:relative;isolation:isolate;
-  background:transparent;
-}
-.frame1 .layer-headline2 .soft-highlight::before{
-  content:"";position:absolute;
-  inset:-2px -4px;
-  z-index:-1;pointer-events:none;
-  background:rgba(215,229,245,.60);
-  border-radius:50%;
-  filter:blur(5px);
-}
+/* ART v28 approved local 70% highlight; preserve headline2 animation phase */
+.frame1 .art-m-highlight{position:absolute;display:block;object-fit:fill;pointer-events:none;animation:copyOneB 12s cubic-bezier(.22,.75,.25,1) infinite both}
