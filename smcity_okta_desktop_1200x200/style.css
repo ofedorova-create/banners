@@ -1,0 +1,87 @@
+@font-face{font-family:"Unbounded";src:url("fonts/unbounded-semibold.ttf") format("truetype");font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:"DIN Pro Condensed";src:url("fonts/din-pro-condensed-medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:block}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;background:transparent;overflow-x:hidden}
+.click-area{width:100%;height:200px;position:relative;cursor:pointer;overflow:hidden;isolation:isolate;touch-action:manipulation;user-select:none;-webkit-user-select:none;background:#a88b6b}
+.click-area::after{content:"";position:absolute;inset:0;border-top:1px solid rgba(211,211,211,.7);border-bottom:1px solid rgba(211,211,211,.7);z-index:20;pointer-events:none}
+/* Overscan protects top and bottom from gaps while the incoming scene
+   rises 16px and the outgoing scene exits 8px upward. */
+.scene{position:absolute;left:0;right:0;top:-48px;height:296px;opacity:0;overflow:hidden;pointer-events:none;will-change:opacity,transform;animation-duration:18s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.42,0,.58,1);animation-fill-mode:both}
+.scene .stage{position:absolute;left:50%;top:48px;width:1200px;height:200px;margin-left:-600px;overflow:visible;pointer-events:none}
+.art-object{position:absolute;pointer-events:none}
+.art-image{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.image-clip{position:absolute;inset:0;overflow:hidden}
+.art-text{width:100%;height:100%;overflow:visible;white-space:pre;font-synthesis:none}
+/* The 1600px approved fade is 200px outside each central edge: exterior
+   x(-200..0) and (1200..1400). 1200px interior retains original photo colors.
+   The overlay covers overscan height through the vertical slide. */
+.fade-object{top:-48px !important;height:296px !important}
+.fade-object .art-image{object-fit:fill !important;transform:none !important}
+/* v4: 18-second cycle; 6 seconds per photo; 1.8-second eased crossfades.
+   Incoming photographs and side fades rise from +16px to 0; outgoing move
+   slightly upward to -8px. No animated scale or zoom. */
+.scene--1{z-index:1;animation-name:scene-one}
+.scene--2{z-index:2;animation-name:scene-two}
+.scene--3{z-index:3;animation-name:scene-three}
+@keyframes scene-one{
+  0%,23.333%{opacity:1;transform:translateY(0)}
+  33.333%{opacity:0;transform:translateY(-8px)}
+  33.35%,90%{opacity:0;transform:translateY(16px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+@keyframes scene-two{
+  0%,23.333%{opacity:0;transform:translateY(16px)}
+  33.333%,56.667%{opacity:1;transform:translateY(0)}
+  66.667%{opacity:0;transform:translateY(-8px)}
+  66.68%,100%{opacity:0;transform:translateY(16px)}
+}
+@keyframes scene-three{
+  0%,56.667%{opacity:0;transform:translateY(16px)}
+  66.667%,90%{opacity:1;transform:translateY(0)}
+  100%{opacity:0;transform:translateY(-8px)}
+}
+/* v6: persistent overlays do not inherit photographic scene movement.
+   SM CITY stays locked in the same position throughout every transition.
+   Legal fades in once during scene 1 and stays until the end of scene 3.
+   OKTA in scene 3 enters separately, after the photographic transition. */
+.overlay-stage{position:absolute;left:50%;top:0;width:1200px;height:200px;margin-left:-600px;z-index:12;pointer-events:none;overflow:visible}
+.overlay-stage .art-object{pointer-events:none}
+.offer-object .art-text{white-space:normal;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.headline-line{display:block;white-space:nowrap;will-change:opacity,transform;animation-duration:18s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:cubic-bezier(.25,.7,.25,1)}
+.headline-line>span{display:block}
+.line-one{animation-name:headline-one-cycle}
+.line-two{animation-name:headline-two-cycle}
+/* Photo 3->1 completes at 100%. Only AFTER wrap to 0% do headlines
+   rise in one after another. Alpha-only exit 23.33-33.33%, no movement. */
+@keyframes headline-one-cycle{
+  0%,2%{opacity:0;transform:translateY(24px)}
+  7.5%,23.333%{opacity:1;transform:translateY(0)}
+  33.333%{opacity:0;transform:translateY(0)}
+  33.35%,100%{opacity:0;transform:translateY(24px)}
+}
+@keyframes headline-two-cycle{
+  0%,5%{opacity:0;transform:translateY(24px)}
+  10.5%,23.333%{opacity:1;transform:translateY(0)}
+  33.333%{opacity:0;transform:translateY(0)}
+  33.35%,100%{opacity:0;transform:translateY(24px)}
+}
+/* v10: legal is always stationary and visible on all three frames,
+   including cycle boundary 3 -> 1. No alpha animation whatsoever. */
+.overlay-stage .legal-object{opacity:1;animation:none;transform:none}
+/* Scene 3 OKTA is no longer inside the vertically animated scene.
+   Fade-in starts AFTER scene 3's photo lands, with no slide/scale. */
+/* v7: OKTA on scene 3 enters from below and stays visible until cycle end. */
+/* v9: one OKTA logo, shared between scenes 1 and 3 (no double exposure).
+   Reduced contour shadow, with scene 3 entering from below separately. */
+.logo-object[data-art-id="f3_okta"] .art-image{filter:drop-shadow(0 1px 3px rgba(0,0,0,.28))}
+/* ONE logo is present on scenes 1 and 3. During scene 2 it fades
+   away without moving. On scene 3 it enters from below; at 18->0s
+   it remains visible without restarting its animation or duplicating. */
+.overlay-stage .third-okta{will-change:opacity,transform;animation:third-okta-independent 18s cubic-bezier(.25,.7,.25,1) infinite both}
+@keyframes third-okta-independent{
+  0%,23.333%{opacity:1;transform:translateY(0)}
+  33.333%{opacity:0;transform:translateY(0)}
+  33.35%,68.333%{opacity:0;transform:translateY(24px)}
+  73.333%,100%{opacity:1;transform:translateY(0)}
+}
+@media (prefers-reduced-motion:reduce){.scene,.legal-object,.headline-line,.headline-line>span,.third-okta{animation:none !important}.scene{opacity:0;transform:none}.scene--1{opacity:1}.legal-object{opacity:1}.third-okta{opacity:1;transform:none}}
