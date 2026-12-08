@@ -1,0 +1,129 @@
+@font-face{font-family:"Unbounded";src:url("fonts/unbounded-semibold.ttf") format("truetype");font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:"DIN Pro Condensed";src:url("fonts/din-pro-condensed-medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:block}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;background:transparent;overflow-x:hidden}
+.click-area{width:100%;height:60px;position:relative;cursor:pointer;overflow:hidden;isolation:isolate;touch-action:manipulation;user-select:none;background:#a88b6b}
+.click-area::before{content:"";position:absolute;left:0;top:0;width:320px;height:18px;background:rgba(255,0,0,0);pointer-events:none;z-index:20}
+/* Overscan prevents upper/lower bands while a new photo slides upward. */
+.scene{position:absolute;left:0;right:0;top:-12px;height:84px;opacity:0;overflow:hidden;pointer-events:none;will-change:opacity,transform;animation-duration:18s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.42,0,.58,1);animation-fill-mode:both}
+.scene .stage{position:absolute;left:50%;top:12px;width:320px;height:60px;margin-left:-160px;overflow:visible;pointer-events:none}
+.art-object{position:absolute;pointer-events:none}
+.art-image{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.image-clip{position:absolute;inset:0;overflow:hidden}
+.art-text{width:100%;height:100%;overflow:visible;white-space:pre;font-synthesis:none}
+/* Source fade rasters are each 1280x180 and render at 426.666x60.
+   Extend their vertical coverage across overscan without shrinking the photo. */
+.fade-object{top:-12px !important;height:84px !important}
+.fade-object .art-image{object-fit:fill !important;transform:none !important}
+/* v3: both photographic edge fades are OUTSIDE the 320px stage.
+   Keep original approved raster geometry (426.666px, left:-53.333px).
+   Feather the original fade rasters at their outer cut-offs and also feather
+   frame-3's dark overlay, preventing dark rectangular side seams.
+   Black mask is fully opaque at stage x=0..320; stage pixels are unchanged. */
+.scene--2 .fade-object,.scene--3 .fade-object{left:-53.333px !important;width:426.666px !important}
+.scene--2 .fade-object .art-image,.scene--3 .fade-object .art-image,
+.scene--3 .dark-object{
+  -webkit-mask-image:linear-gradient(to right,transparent 0px,#000 53.333px,#000 calc(100% - 53.333px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0px,#000 53.333px,#000 calc(100% - 53.333px),transparent 100%);
+}
+/* The photo overscan also feathers only outside the exact 320px crop.
+   Photo 2 extends 27px each way, photo 3 extends 54px to the right. */
+.scene--2 .photo-object{
+ -webkit-mask-image:linear-gradient(to right,transparent 0px,#000 27px,#000 calc(100% - 27px),transparent 100%);
+ mask-image:linear-gradient(to right,transparent 0px,#000 27px,#000 calc(100% - 27px),transparent 100%);
+}
+.scene--3 .photo-object{
+ -webkit-mask-image:linear-gradient(to right,#000 0px,#000 calc(100% - 54px),transparent 100%);
+ mask-image:linear-gradient(to right,#000 0px,#000 calc(100% - 54px),transparent 100%);
+}
+/* Frame 3 dark overlay extends into the side bleed but preserves the approved 320x60 pixel geometry. */
+.dark-object{left:-53.333px !important;top:-12px !important;width:426.666px !important;height:84px !important}
+.dark-object .art-image{object-fit:fill !important}
+/* Desktop #48 v11: 18 sec cycle, 1.8 sec crossfade, upward motion with smaller mobile travel. */
+.scene--1{z-index:1;animation-name:scene-one}
+.scene--2{z-index:2;animation-name:scene-two}
+.scene--3{z-index:3;animation-name:scene-three}
+@keyframes scene-one{
+  0%,23.333%{opacity:1;transform:translateY(0)}
+  33.333%{opacity:0;transform:translateY(-2.4px)}
+  33.35%,90%{opacity:0;transform:translateY(5px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+@keyframes scene-two{
+  0%,23.333%{opacity:0;transform:translateY(5px)}
+  33.333%,56.667%{opacity:1;transform:translateY(0)}
+  66.667%{opacity:0;transform:translateY(-2.4px)}
+  66.68%,100%{opacity:0;transform:translateY(5px)}
+}
+@keyframes scene-three{
+  0%,56.667%{opacity:0;transform:translateY(5px)}
+  66.667%,90%{opacity:1;transform:translateY(0)}
+  100%{opacity:0;transform:translateY(-2.4px)}
+}
+.overlay-stage{position:absolute;left:50%;top:0;width:320px;height:60px;margin-left:-160px;z-index:12;pointer-events:none}
+.overlay-stage .art-object{pointer-events:none}
+.offer-object .art-text{white-space:normal}
+.headline-line{display:block;white-space:nowrap;will-change:opacity,transform;animation-duration:18s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:cubic-bezier(.25,.7,.25,1)}
+.line-one{animation-name:headline-one-cycle}
+.line-two{animation-name:headline-two-cycle}
+/* Photo lands first at cycle boundary, then words enter consecutively. Outgoing text fades without movement. */
+@keyframes headline-one-cycle{
+  0%,2%{opacity:0;transform:translateY(6px)}
+  7.5%,23.333%{opacity:1;transform:translateY(0)}
+  33.333%{opacity:0;transform:translateY(0)}
+  33.35%,100%{opacity:0;transform:translateY(6px)}
+}
+@keyframes headline-two-cycle{
+  0%,5%{opacity:0;transform:translateY(6px)}
+  10.5%,23.333%{opacity:1;transform:translateY(0)}
+  33.333%{opacity:0;transform:translateY(0)}
+  33.35%,100%{opacity:0;transform:translateY(6px)}
+}
+/* Mobile v07 composition: OKTA on frame 1 only. Stationary, separate from background. */
+.okta-logo{will-change:opacity;animation:okta-mobile 18s linear infinite both}
+@keyframes okta-mobile{0%,23.333%{opacity:1}33.333%,90%{opacity:0}100%{opacity:1}}
+/* Mobile v07 composition: SM CITY from scene 2 through 3, no movement and no duplicates. */
+.smcity-logo{will-change:opacity;animation:smcity-mobile 18s linear infinite both}
+@keyframes smcity-mobile{0%,23.333%{opacity:0}33.333%,90%{opacity:1}100%{opacity:0}}
+/* Legal is present only on the approved third frame. Alpha only; no vertical motion. */
+.legal-object{opacity:0;transform:none;will-change:opacity;animation:legal-third-mobile 18s linear infinite both}
+.legal-text{padding-left:6px;white-space:normal}
+.legal-line{display:block;white-space:nowrap}
+@keyframes legal-third-mobile{0%,68.333%{opacity:0}73.333%,90%{opacity:1}100%{opacity:0}}
+
+/* v4: bring scene 2's OUTER feather closer to the 320px stage; no tint in the
+   stage itself. The 374px image (left -27px) and its crop remain intact. */
+/* Outer-stage overlay gradients are outside x=0..320 and leave central art unchanged. */
+.scene--2 .stage::before,.scene--2 .stage::after,.scene--3 .stage::before,.scene--3 .stage::after{content:"";position:absolute;top:-12px;height:84px;pointer-events:none;z-index:6}
+.scene--2 .stage::before,.scene--2 .stage::after{width:38px}
+.scene--2 .stage::before{left:-38px;background:linear-gradient(to right,#c47d49 0%,rgba(196,125,73,0) 100%)}
+.scene--2 .stage::after{left:320px;background:linear-gradient(to right,rgba(40,27,29,0) 0%,#281b1d 100%)}
+/* Photo 2 already reaches 27px outside either edge and has its own alpha
+   mask across those 27px. Use that single, tight outer fade rather than
+   stacking the wide ART color raster (which produced vertical color bands). */
+.scene--2 .fade-object,.scene--2 .stage::before,.scene--2 .stage::after{display:none}
+/* Frame 3 photo originally has 115% ART zoom: an inner clip hid ~28px of
+   the original zoomed photo at the left. Expose that already-existing image
+   *outside* x=0 (no new pixels, no resize, no crop change inside 320px). */
+.scene--3 .photo-object .image-clip{overflow:visible}
+/* Darker dusk-blue side fill, matched by a 0.78 brightness on the original
+   raster fade. Original fade/photograph bytes stay untouched. */
+.scene--3 .fade-object .art-image{filter:brightness(.78)}
+.scene--3 .stage::before{left:-72px;width:72px;background:linear-gradient(to right,#36536a 0%,rgba(54,83,106,0) 100%)}
+.scene--3 .stage::after{left:320px;width:96px;background:linear-gradient(to right,rgba(65,93,117,0) 0%,#415d75 100%)}
+
+@media (prefers-reduced-motion:reduce){.scene,.headline-line,.okta-logo,.smcity-logo,.legal-object{animation:none !important}.scene{opacity:0;transform:none}.scene--1{opacity:1}.headline-line{opacity:1;transform:none}.okta-logo{opacity:1}.smcity-logo,.legal-object{opacity:0}}
+
+/* v5 correction: avoid photo3 clipping at x=0 caused by parent mask.
+   The 1.15x original-image overscan extends 28px left and 82px right.
+   Feather only that exposed source, do not alter central 320x60 crop/zoom. */
+.scene--3 .photo-object{-webkit-mask-image:none !important;mask-image:none !important}
+.scene--3 .photo-object .image-clip{overflow:visible !important}
+.scene--3 .photo-object .art-image{
+ -webkit-mask-image:linear-gradient(to right,transparent 0px,#000 25px,#000 calc(100% - 70px),transparent 100%);
+ mask-image:linear-gradient(to right,transparent 0px,#000 25px,#000 calc(100% - 70px),transparent 100%);
+}
+/* Use the actual darkened photo dusk blues rather than bright undimmed sky.
+   Keep the outer fades and dark overlay above photo, no central tint changes. */
+.scene--3 .stage::before{background:linear-gradient(to right,#293b4d 0%,rgba(41,59,77,0) 100%)}
+.scene--3 .stage::after{background:linear-gradient(to right,rgba(37,54,69,0) 0%,rgba(37,54,69,.50) 12%,rgba(37,54,69,.95) 35%,#253645 100%)}
