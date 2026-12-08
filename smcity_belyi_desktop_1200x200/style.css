@@ -1,0 +1,24 @@
+@font-face{font-family:Nexa;src:url(fonts/Nexa_Regular.otf) format("opentype");font-weight:400;}@font-face{font-family:Nexa;src:url(fonts/Nexa_Bold.otf) format("opentype");font-weight:700;}@font-face{font-family:'PF Din Text Cond Pro';src:url(fonts/PF_Din_Text_Cond_Pro.ttf) format('truetype');font-weight:400;font-style:normal;}*{box-sizing:border-box}html,body{margin:0;padding:0}.click-area{width:100%;height:200px;position:relative;overflow:hidden;cursor:pointer;background:#009de0}.click-area:after{content:"";position:absolute;inset:0;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;pointer-events:none;z-index:99}.banner{position:relative;width:1200px;height:200px;left:50%;transform:translateX(-50%);overflow:hidden}.layer{position:absolute;pointer-events:none}.clip{overflow:hidden}.clip img{width:100%;height:100%;display:block}.scene{position:absolute;inset:0;background:#009de0;animation-duration:15s,15s;animation-iteration-count:infinite,infinite;animation-fill-mode:both,both;animation-timing-function:linear,linear}.scene1{animation-name:fadeScene1,stack1}.scene2{animation-name:fadeScene2,stack2}.scene3{animation-name:fadeScene3,stack3}.shared{position:absolute;inset:0;pointer-events:none;z-index:5}.shared .layer{z-index:1}.shared .legal{z-index:4}.banner{visibility:hidden}.fonts-ready .banner{visibility:visible}.scene,.layer,.layer img{animation-play-state:paused}.fonts-ready .scene,.fonts-ready .layer,.fonts-ready .layer img{animation-play-state:running}
+/* Incoming full-size frame crossfades over the still outgoing frame. No moving image boxes or scene masks. */
+@keyframes fadeScene1{0%,33.333333%{opacity:1}33.34%,93.333333%{opacity:0;animation-timing-function:ease-in-out}100%{opacity:1}}
+@keyframes fadeScene2{0%,26.666667%{opacity:0;animation-timing-function:ease-in-out}33.333333%,66.666667%{opacity:1}66.68%,100%{opacity:0}}
+@keyframes fadeScene3{0%,60%{opacity:0;animation-timing-function:ease-in-out}66.666667%,100%{opacity:1}}
+/* Discrete z-index swap at incoming frame start; outgoing frame remains fully painted underneath. */
+@keyframes stack1{0%,26.665%{z-index:3}26.666667%,93.332%{z-index:1}93.333333%,100%{z-index:3}}
+@keyframes stack2{0%,26.665%{z-index:1}26.666667%,59.999%{z-index:3}60%,100%{z-index:1}}
+@keyframes stack3{0%,59.999%{z-index:1}60%,93.332%{z-index:3}93.333333%,100%{z-index:1}}
+/* Move the PHOTO CONTENT via object-position, without changing its size or container position. */
+#f1_room img,#f2_photo img,#f3_photo img{animation-duration:15s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+#f1_room img{animation-name:photoPan1}#f2_photo img{animation-name:photoPan2}#f3_photo img{animation-name:photoPan3}
+@keyframes photoPan1{0%,33.333333%{object-position:52% 70%}33.34%,93.333333%{object-position:52% 60%}100%{object-position:52% 70%}}
+@keyframes photoPan2{0%,26.666667%{object-position:85% 47%}33.333333%,100%{object-position:85% 51%}}
+@keyframes photoPan3{0%,60%{object-position:45% 35%}66.666667%,100%{object-position:45% 47%}}
+/* Headline entrance is preserved; outgoing text has opacity only, without movement. */
+#headline_1,#headline_2{animation-duration:15s;animation-iteration-count:infinite;animation-fill-mode:both;animation-timing-function:cubic-bezier(.16,1,.3,1)}#headline_1{animation-name:headlineFirst}#headline_2{animation-name:headlineSecond}
+@keyframes headlineFirst{0%,100%{opacity:0;transform:translateY(28px)}4%{opacity:1;transform:translateY(0)}24.6%{opacity:1;transform:translateY(0)}31.2%,93.333333%{opacity:0;transform:translateY(0)}}
+@keyframes headlineSecond{0%,1.2%{opacity:0;transform:translateY(24px)}5.8%{opacity:1;transform:translateY(0)}24.8%{opacity:1;transform:translateY(0)}31.6%,93.333333%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(24px)}}
+/* Third-frame static shared elements fade out in exact sync, brand entrance remains slide-in. */
+#f1_belyi{animation:brandReveal 15s infinite both cubic-bezier(.2,.8,.25,1)}
+@keyframes brandReveal{0%,1.4%{opacity:0;transform:translateX(-22px)}6%{opacity:1;transform:translateX(0)}93.333333%{opacity:1;transform:translateX(0);animation-timing-function:ease-in-out}100%{opacity:0;transform:translateX(0)}}
+#f1_legal,#f1_bar,#f1_sm{animation:sharedFade 15s infinite both ease-in-out}
+@keyframes sharedFade{0%,1%{opacity:0}5%,93.333333%{opacity:1}100%{opacity:0}}
