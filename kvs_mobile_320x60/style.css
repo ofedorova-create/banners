@@ -1,0 +1,35 @@
+@font-face{font-family:"ALS Chromius Black";src:url("fonts/ALS_Chromius_Black.ttf") format("truetype");font-weight:900;font-display:block}
+@font-face{font-family:"Roboto Condensed Light";src:url("fonts/Roboto_Condensed_Light.ttf") format("truetype");font-weight:300;font-display:block}
+*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:60px;background:transparent;overflow:hidden}
+.click-area{position:relative;width:100%;height:60px;overflow:hidden;cursor:pointer;background:linear-gradient(90deg,#FF7D00 calc(50% - 160px),#FAAA19 calc(50% - 73px),#FF7D00 calc(50% + 160px),#FF7D00 100%);-webkit-tap-highlight-color:transparent}
+.banner{position:absolute;top:0;left:50%;width:320px;height:60px;transform:translateX(-50%);overflow:visible;isolation:isolate}
+.scene-bg{position:absolute;top:0;left:0;right:-1000px;bottom:0;z-index:0;background:linear-gradient(90deg,#FF7D00 0px,#FAAA19 87px,#FAAA19 100%)}
+.beam{position:absolute;top:0;left:0;right:-1000px;height:60px;background:#FF7D00;clip-path:polygon(40px 38.51px,117.02px 0px,100% 0px,100% 100%,82.98px 60px)}
+.beam-left{position:absolute;left:-1000px;top:0;width:1040px;height:60px;background:#FAAA19;clip-path:polygon(0px 0px,963px 0px,1040px 38.51px,997px 60px,0px 60px)}
+.top-stripe{position:absolute;top:0;left:0;width:320px;height:18px;background:#ff0000;opacity:0;pointer-events:none;z-index:20}.layer{position:absolute;pointer-events:none}.photo-layer{top:-5.03px;right:-44px;width:207px;height:71.45947265625px;z-index:2;overflow:visible;mask-image:linear-gradient(90deg,transparent 0px,#000 50.58px,#000 160.02px,transparent 207px);-webkit-mask-image:linear-gradient(90deg,transparent 0px,#000 50.58px,#000 160.02px,transparent 207px)}
+.photo-layer img,.logo-layer img{display:block;width:100%;height:100%;object-fit:fill}
+.logo-layer{left:0px;top:19px;width:40px;height:39.01996370235935px;z-index:4;transform-origin:40px 19.51px}
+.copy{z-index:5;white-space:pre;overflow:visible;font-family:"ALS Chromius Black",Arial,sans-serif;font-size:13.5px;line-height:13px;font-weight:900;letter-spacing:0;text-align:left}
+.legal{left:4px;top:19px;width:312px;height:37px;z-index:6;white-space:pre-wrap;overflow-wrap:normal;word-break:normal;font-family:"Roboto Condensed Light",Arial,sans-serif;font-size:10px;line-height:9.25px;font-weight:300;letter-spacing:-.25px;color:rgba(0,0,0,.5);text-align:left}
+/* 17.5s, 3 mobile frames: 4.5s + 4.5s + 8.5s. Desktop v21 motion character. */
+@keyframes mobilePlane{0%{opacity:0;transform:translate3d(-4px,0,0)}6.285714%{opacity:1;transform:translate3d(0,0,0)}47.428571%{opacity:1;transform:translate3d(0,0,0)}52%{opacity:0;transform:translate3d(0,0,0)}100%{opacity:0;transform:translate3d(0,0,0)}}
+@keyframes mobileLogo{0%{opacity:0;transform:scale(0)}5.142857%{opacity:1;transform:scale(1)}47.428571%{opacity:1;transform:scale(1)}52%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes f1copy1{0%,0.8%{opacity:0;transform:translateY(4px)}4.8%{opacity:1;transform:translateY(0)}22.85714%{opacity:1;transform:translateY(0)}27.42857%,100%{opacity:0;transform:translateY(0)}}
+@keyframes f1copy2{0%,2%{opacity:0;transform:translateY(4px)}6.0%{opacity:1;transform:translateY(0)}22.85714%{opacity:1;transform:translateY(0)}27.42857%,100%{opacity:0;transform:translateY(0)}}
+@keyframes f1copy3{0%,3.2%{opacity:0;transform:translateY(4px)}7.2%{opacity:1;transform:translateY(0)}22.85714%{opacity:1;transform:translateY(0)}27.42857%,100%{opacity:0;transform:translateY(0)}}
+@keyframes f2copy1{0%,24.57143%{opacity:0;transform:translateY(4px)}28.57143%{opacity:1;transform:translateY(0)}47.42857%{opacity:1;transform:translateY(0)}52%,100%{opacity:0;transform:translateY(0)}}
+@keyframes f2copy2{0%,25.77143%{opacity:0;transform:translateY(4px)}29.77143%{opacity:1;transform:translateY(0)}47.42857%{opacity:1;transform:translateY(0)}52%,100%{opacity:0;transform:translateY(0)}}
+@keyframes f2copy3{0%,26.97143%{opacity:0;transform:translateY(4px)}30.97143%{opacity:1;transform:translateY(0)}47.42857%{opacity:1;transform:translateY(0)}52%,100%{opacity:0;transform:translateY(0)}}
+@keyframes legalText{0%,52%{opacity:0}56.571429%{opacity:1}96%{opacity:1}100%{opacity:0}}
+.photo-layer{animation:mobilePlane 17.5s cubic-bezier(.25,.65,.3,1) infinite both}
+.logo-layer{animation:mobileLogo 17.5s cubic-bezier(.25,.65,.3,1) infinite both}
+#f1_title1{animation:f1copy1 17.5s cubic-bezier(.22,.7,.25,1) infinite both}
+#f1_title2{animation:f1copy2 17.5s cubic-bezier(.22,.7,.25,1) infinite both}
+#f1_title3{animation:f1copy3 17.5s cubic-bezier(.22,.7,.25,1) infinite both}
+#f2_title1{animation:f2copy1 17.5s cubic-bezier(.22,.7,.25,1) infinite both}
+#f2_title2{animation:f2copy2 17.5s cubic-bezier(.22,.7,.25,1) infinite both}
+#f2_title3{animation:f2copy3 17.5s cubic-bezier(.22,.7,.25,1) infinite both}
+#f3_legal{animation:legalText 17.5s ease-in-out infinite both}
+.photo-layer,.logo-layer,.copy,.legal{animation-play-state:paused}
+.fonts-ready .photo-layer,.fonts-ready .logo-layer,.fonts-ready .copy,.fonts-ready .legal{animation-play-state:running}
+/* QUICK v3: rays extend left past 320px and left/right photo fades preserved; all other parts unchanged. */
