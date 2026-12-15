@@ -1,0 +1,24 @@
+@font-face{font-family:"Manrope";src:url("fonts/manrope_300.woff") format("woff");font-weight:300;font-style:normal;font-display:block}
+@font-face{font-family:"Manrope";src:url("fonts/manrope_400.woff") format("woff");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Manrope";src:url("fonts/manrope_500.woff") format("woff");font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:"Roboto Condensed Light";src:url("fonts/roboto_condensed_light_300.woff") format("woff");font-weight:300;font-style:normal;font-display:block}
+@font-face{font-family:"Roboto Condensed";src:url("fonts/roboto_condensed_400.woff") format("woff");font-weight:400;font-style:normal;font-display:block}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden}.click-area{position:relative;width:100%;height:200px;overflow:hidden;cursor:pointer;background-color:#7774a9;background-image:url("images/sky.png"),url("images/sky_left.png"),url("images/sky_right.png");background-position:center top,left top,right top;background-size:1200px 200px,max(0px,calc((100% - 1200px)/2)) 200px,max(0px,calc((100% - 1200px)/2)) 200px;background-repeat:no-repeat}.click-area:before{content:"";position:absolute;left:0;right:0;top:193.5px;height:6.5px;background:#e7403d}.click-area:after{content:"";position:absolute;inset:0;border-top:1px solid #d3d3d3;border-bottom:1px solid #d3d3d3;pointer-events:none;z-index:100}.banner{position:relative;width:1200px;height:200px;margin:0 auto;overflow:hidden}.object{position:absolute;box-sizing:border-box}.object-image{width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}.image-clip{position:absolute;inset:0;overflow:hidden;pointer-events:none}.tile{position:absolute;display:block;pointer-events:none}.object-text{width:100%;height:100%;white-space:pre;overflow:visible}.ad,.legal{opacity:0}.plate-start,.plate-terms{transform-origin:50% 50%}
+.motion-ready .offer1{animation:offerOne 10s linear infinite both}
+@keyframes offerOne{0%,1.8%{opacity:0;transform:translateX(12px);animation-timing-function:cubic-bezier(.16,.76,.28,1)}5.2%{opacity:1;transform:translateX(-2px);animation-timing-function:cubic-bezier(.25,.55,.45,1)}7%,55%{opacity:1;transform:translateX(0);animation-timing-function:linear}60%,100%{opacity:0;transform:translateX(0)}}
+.motion-ready .offer2{animation:offerTwo 10s linear infinite both}
+@keyframes offerTwo{0%,4.5%{opacity:0;transform:translateX(12px);animation-timing-function:cubic-bezier(.16,.76,.28,1)}7.9%{opacity:1;transform:translateX(-2px);animation-timing-function:cubic-bezier(.25,.55,.45,1)}9.7%,55%{opacity:1;transform:translateX(0);animation-timing-function:linear}60%,100%{opacity:0;transform:translateX(0)}}
+.motion-ready .offer3{animation:offerThree 10s linear infinite both}
+@keyframes offerThree{0%,7.2%{opacity:0;transform:translateX(12px);animation-timing-function:cubic-bezier(.16,.76,.28,1)}10.6%{opacity:1;transform:translateX(-2px);animation-timing-function:cubic-bezier(.25,.55,.45,1)}12.4%,55%{opacity:1;transform:translateX(0);animation-timing-function:linear}60%,100%{opacity:0;transform:translateX(0)}}
+.motion-ready .plate-start{animation:plateStart 10s linear infinite both}
+@keyframes plateStart{0%,1.8%{opacity:0;transform:scale(.92);animation-timing-function:cubic-bezier(.16,.76,.28,1)}5.2%{opacity:1;transform:scale(1.025);animation-timing-function:cubic-bezier(.25,.55,.45,1)}7%,55%{opacity:1;transform:scale(1);animation-timing-function:linear}60%,100%{opacity:0;transform:scale(1)}}
+.motion-ready .plate-terms{animation:plateTerms 10s linear infinite both}
+@keyframes plateTerms{0%,9.9%{opacity:0;transform:scale(.92);animation-timing-function:cubic-bezier(.16,.76,.28,1)}13.3%{opacity:1;transform:scale(1.025);animation-timing-function:cubic-bezier(.25,.55,.45,1)}15.1%,55%{opacity:1;transform:scale(1);animation-timing-function:linear}60%,100%{opacity:0;transform:scale(1)}}
+.motion-ready .pks{animation:pksEntry 10s linear infinite both}
+@keyframes pksEntry{0%,1.8%{opacity:0;animation-timing-function:cubic-bezier(.16,.76,.28,1)}5.2%,55%{opacity:1}60%,100%{opacity:0}}
+.motion-ready .warning{animation:warningEntry 10s linear infinite both}
+@keyframes warningEntry{0%,1.8%{opacity:0;animation-timing-function:cubic-bezier(.16,.76,.28,1)}5.2%,55%{opacity:1}60%,100%{opacity:0}}
+.motion-ready .shade{animation:shadeEntry 10s linear infinite both}
+@keyframes shadeEntry{0%,1.8%{opacity:0;animation-timing-function:cubic-bezier(.16,.76,.28,1)}5.2%,55%{opacity:1}60%,100%{opacity:0}}
+.motion-ready .legal{animation:legalFrames 10s linear infinite both}
+@keyframes legalFrames{0%,60%{opacity:0}63%,95%{opacity:1}100%{opacity:0}}
