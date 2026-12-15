@@ -1,0 +1,1 @@
+"use strict";document.querySelector(".click-area").addEventListener("click",function(){if(typeof window.callClick==="function"){window.callClick();}});Promise.all([document.fonts.ready,Promise.all(Array.from(document.images).map(function(img){return img.decode().catch(function(){});}))]).then(function(){document.documentElement.classList.add("motion-ready");});
